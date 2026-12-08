@@ -1,0 +1,38 @@
+
+name: Deploy Application
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Select deployment environment
+        required: true
+        type: choice
+        options:
+          - dev
+          - stg
+          - prod
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment: ${{ inputs.environment }}
+
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Display environment
+        run: |
+          echo "Deploying to ${{ inputs.environment }}"
+
+      - name: Deploy application
+        run: |
+          echo "Cluster: ${{ vars.EKS_CLUSTER }}"
+          echo "Namespace: ${{ vars.K8S_NAMESPACE }}"
+          echo "Deploying application..."
